@@ -6,13 +6,13 @@
 }
 
 <nav class="mb-3" style="--falcon-breadcrumb-divider: '»';" aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item">
-        <a asp-area="" asp-controller="TeachersManagement" asp-action="Index">Teacher Management</a>
-    </li>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-area="" asp-controller="TeachersManagement" asp-action="Index">Teacher Management</a>
+        </li>
     
-    <li class="breadcrumb-item active" aria-current="page">@ViewData["Header"]</li>
-  </ol>
+        <li class="breadcrumb-item active" aria-current="page">@ViewData["Header"]</li>
+    </ol>
 </nav>
 
 <div class="card mb-3">
@@ -22,32 +22,48 @@
                 <h5>@ViewData["Header"] - @Model.LastName, @Model.FirstName</h5>
             </div>
             <div class="col-6 col-sm-auto ms-auto text-end ps-0">
-                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-falcon-default btn-sm" type="button">Edit</a>
-                <a asp-action="Assign" asp-route-id="@Model?.Id" class="btn btn-falcon-default btn-sm" type="button">Assign</a> 
-            </div>           
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-falcon-default btn-sm"
+                   type="button">Edit</a>
+                <a asp-action="Assign" asp-route-id="@Model?.Id" class="btn btn-falcon-default btn-sm"
+                   type="button">Assign</a>
+            </div>
         </div>
     </div>
     <div class="card-body">
-        <div class="row">
-            <dl class="row">
-                <dt class="col-12 col-md-4">@Html.DisplayNameFor(m => m.Verified)</dt>
-                <dd class="col-12 col-md-8">@Html.DisplayFor(m => m.Verified)</dd>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label>Last Name</label>
+                <input class="form-control" readonly="" value="@Html.DisplayNameFor(m => m.LastName)" />
+            </div>
+                
+            <div class="col-md-4">
+                <label>First Name</label>
+                <input class="form-control" readonly="" value="@Html.DisplayNameFor(m => m.FirstName)" />
+            </div>
 
-                <dt class="col-12 col-md-4">@Html.DisplayNameFor(m => m.LastName)</dt>
-                <dd class="col-12 col-md-8">@Html.DisplayFor(m => m.LastName)</dd>
+            <div class="col-md-4">
+                <label>Middle Name</label>
+                <input class="form-control" readonly="" value="@Html.DisplayNameFor(m => m.MiddleName)" />
+            </div>
 
-                <dt class="col-12 col-md-4">@Html.DisplayNameFor(m => m.MiddleName)</dt>
-                <dd class="col-12 col-md-8">@Html.DisplayFor(m => m.MiddleName)</dd>
+            <div class="col-md-4">
+                <label>Username</label>
+                <input class="form-control" readonly="" value="@Html.DisplayNameFor(m => m.UserName)" />
+            </div>
 
-                <dt class="col-12 col-md-4">@Html.DisplayNameFor(m => m.FirstName)</dt>
-                <dd class="col-12 col-md-8">@Html.DisplayFor(m => m.FirstName)</dd>
+            <div class="col-md-4">
+                <label>Email</label>
+                <input class="form-control" readonly="" value="@Html.DisplayNameFor(m => m.Email)" />
+            </div>
 
-                <dt class="col-12 col-md-4">@Html.DisplayNameFor(m => m.UserName)</dt>
-                <dd class="col-12 col-md-8">@Html.DisplayFor(m => m.UserName)</dd>
-
-                <dt class="col-12 col-md-4">@Html.DisplayNameFor(m => m.Email)</dt>
-                <dd class="col-12 col-md-8">@Html.DisplayFor(m => m.Email)</dd>
-            </dl>
+            <div class="col-12">
+                <div class="form-check">
+                    <label class="form-label">
+                        @Html.DisplayNameFor(model => model.Verified)
+                    </label>
+                    <input class="form-check-input" disabled="" type="checkbox" checked="@Model.Verified" />
+                </div>
+            </div>
 
 
             <div class="col-12 col-md-6">
@@ -101,7 +117,8 @@
                                         {
                                             @foreach (var sec in ts.SectionNames)
                                             {
-                                                @sec<br />
+                                                @sec
+                                                <br />
                                             }
                                         }
                                         else
@@ -236,22 +253,23 @@
                                     {
                                         @foreach (var sec in ts.SectionNames)
                                         {
-                                            @sec<br />
+                                            @sec
+                                            <br />
                                         }
                                     }
                                     else
                                     {
-                                    <td>No sections assigned</td>
-                                }
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            }
+                                        <td>No sections assigned</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
             else
-            {
-                <p><em>No subjects assigned</em></p>
-            }
+                {
+                    <p><em>No subjects assigned</em></p>
+                }
+            </div>
         </div>
     </div>
-</div>
